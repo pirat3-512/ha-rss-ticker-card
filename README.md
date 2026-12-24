@@ -1,10 +1,107 @@
-# RSS Ticker — custom Home Assistant integration, v1.1.0
+# RSS Ticker — custom Home Assistant integration, v1.3.1
 
 This package adds UI-based RSS/Atom feed configuration and a bundled dashboard card with a visual editor. No Feedreader integration, template sensor, mod-card, card-mod, or external JavaScript CDN is required for the new setup.
 
+## Searchable icon selection (v1.3.1)
+
+Default icon and each source's Source icon now use Home Assistant's native icon selector with search and icon previews, rather than a plain icon-name input. Open the field/picker and search for an icon, then select it. Exact search popup presentation depends on your Home Assistant frontend and screen size.
+
+- Saved `mdi:...` values are unchanged and need no migration.
+- Clear a source's icon to inherit Default icon; clear Default icon to use `mdi:rss`.
+- The editor propagates the current Home Assistant state to the native selectors and saves their `value-changed` events without resetting the editor after each selection.
+- The editor attempts to load native selector support through Home Assistant's card helpers. If unavailable, it displays an explanatory text fallback rather than leaving an inert/blank field.
+- Source sensor fields remain text inputs with suggestions; this change concerns icons only.
+- Restart Home Assistant and fully refresh the browser/app after upgrading to load the updated editor.
+- The new selector lifecycle and event behavior have offline mocked tests, but real native popup rendering still needs a live Home Assistant test.
+
+
+## Article-prefix icons (v1.3.0)
+
+Edit the card and choose **Article prefix**:
+
+1. Bullet
+2. Source label
+3. Home Assistant icon
+4. Icon + source label
+5. None
+6. Keep existing bullet / label settings (compatibility mode)
+
+Choose Home Assistant icon to replace the bullet and label with an icon. Set Default icon to a name such as `mdi:rss` or `mdi:newspaper`. Every source row now includes an optional Source icon field; its value overrides the default for that source. Blank defaults fall back to `mdi:rss`.
+
+Icons are real Home Assistant `ha-icon` elements, not printed strings or emoji. They inherit the headline color and scale with its font size. The source name and headline remain text, never interpreted as HTML. Missing/unsupported icon names may render blank: use an icon available in your installed Home Assistant version.
+
+As of v1.3.1, Default icon and Source icon use Home Assistant's searchable icon selector. Open the selector, search by name, and choose an icon. If native selector loading is unavailable on the installed frontend, the control shows an explanatory text-input fallback. No external icon service/CDN is required by this card.
+
+For backward compatibility, configurations with no `prefix_mode` use Keep existing bullet / label settings. The old Show bullet and Show source switches still work in that mode only. Selecting Bullet, Source label, Icon, Icon + source label, or None explicitly overrides both old switches; it does not add a second prefix.
+
+Example settings (also available in the visual editor):
+
+```yaml
+prefix_mode: icon
+default_icon: mdi:rss
+entities:
+  - entity: sensor.first_feed
+    name: First source
+    icon: mdi:newspaper
+  - entity: sensor.second_feed
+    name: Second source
+    icon: mdi:radio-tower
+```
+
+Restart Home Assistant and fully refresh your browser/app after upgrading so the new JavaScript and editor are loaded. Your feed entries and history do not need to be recreated.
+
+
+## Multiple sources on one ticker (v1.2.0)
+
+1. Configure each feed as its own RSS Ticker integration entry (Settings → Devices & services → Add integration → RSS Ticker).
+2. Edit a ticker card. Under Feed sources, click Add source and choose or type each feed sensor from the suggestions.
+3. Set optional labels and colors for each source. Add, remove, or move sources using the source-row buttons.
+4. Choose Alternate sources or Group by source. Enable Show source name to prefix headlines with labels.
+5. Choose Cycle colors for each headline or Use one color per source. Per-source color overrides only apply in the latter mode.
+
+No YAML is required. Each feed retains its own polling interval and persistent-history capacity. Combining sensors in the card does not trigger extra polling or combine their saved backend histories.
+
+- Alternate mode: A1, B1, C1, A2, B2, C2, etc. Shorter or empty sources are skipped when exhausted.
+- Grouped mode: all A headlines, then all B, then all C, respecting configured source order.
+- Optional source labels default to enabled for configurations with multiple sources, unless explicitly set otherwise. When editing an existing single-feed card, the editor preserves its no-label default as an explicit setting; enable the label checkbox after adding sources if desired.
+- Source labels fall back to the sensor's friendly name, then feed title, then entity ID.
+- Set Maximum headlines per source to 0 for no card-level per-source cap. Set Total headlines to display to 0 for no combined card-level cap. Feed retention is still capped by each integration's history setting.
+- Total limit is applied AFTER combining and duplicate filtering. Grouped mode with a low total limit can omit later sources; alternate mode is the better choice for a balanced limited ticker.
+- Duplicate filtering is on by default and compares exact normalized HTTP/HTTPS links. Linkless headlines use exact title matching instead. The first occurrence wins, including its source label/color. Tracking-query variations are not treated as identical links. Disable the option if every source's version should appear.
+- One unavailable, missing, or malformed source does not hide headlines from working sources. Warnings are placed on the ticker's hover tooltip; if there are no usable headlines, a status message is displayed instead. Hover tooltips are not a persistent mobile warning interface.
+- Current single-feed `entity:` configurations remain supported. An explicit `entities:` array takes precedence, including an empty array. Duplicate source entity IDs are ignored by the renderer.
+- Per-source attribute-name overrides are supported in YAML; the visual editor still exposes shared default attribute names.
+- Feed-source selection uses text inputs with a suggestion list, not Home Assistant's native entity-selector component. Sensor IDs can always be entered manually if the browser does not display suggestions.
+
+Optional YAML example (replace the illustrative sensor IDs with your own):
+
+```yaml
+type: custom:rss-feed-ticker-card
+grid_options:
+  columns: full
+  rows: auto
+entities:
+  - entity: sensor.first_feed
+    name: First source
+    color: '#00aaff'
+  - entity: sensor.second_feed
+    name: Second source
+    color: '#ff3333'
+mix_mode: alternate
+show_source: true
+color_mode: source
+deduplicate: true
+source_limit: 0
+max_items: 0
+speed: 100
+```
+
+Upgrade: replace the integration folder, restart Home Assistant, then fully reload your browser/app before opening the card editor. No integration-entry, sensor-ID, or history migration is needed. The registered resource version is now 1.3.1. Existing open pages do not hot-replace a registered custom element: do a complete page reload.
+
+
 ## Status and testing
 
-Updated release with automatic storage-managed dashboard resource registration; not verified in a running Home Assistant installation. Python source and JSON were checked locally; JavaScript passed Node syntax and limited registration/configuration smoke tests. Home Assistant setup, frontend loading, network fetching, and browser layout still require testing on your system. Keep your working ticker while testing this one.
+Updated release with multiple-source ticker support, persistent history, and automatic storage-managed dashboard resource registration; not verified in a running Home Assistant installation. Python source and JSON were checked locally; JavaScript passed Node syntax and limited registration/configuration smoke tests. Home Assistant setup, frontend loading, network fetching, and browser layout still require testing on your system. Keep your working ticker while testing this one.
 
 ## Install
 
@@ -91,20 +188,20 @@ For standard UI/storage-managed dashboard resources, the integration adds the ca
 
 After an upgrade, restart Home Assistant and reload the browser. The already-open browser still needs a refresh to pick up a newly registered resource.
 
-If you manually added the v1.0.0 resource, leave it in place. The update should reuse that entry and change its version to v1.1.0. No need to delete or recreate your feed or cards.
+If you manually added the v1.0.0 resource, leave it in place. The update should reuse that entry and change its version to v1.3.1. No need to delete or recreate your feed or cards.
 
 If the card does not appear:
 
 1. Confirm RSS Ticker was discovered and loaded and check its logs for resource-registration errors.
 2. Refresh the browser, then try a hard refresh.
-3. Confirm Settings → Dashboards → Resources contains `/rss_ticker_static/rss-feed-ticker-card.js?v=1.1.0` with type JavaScript module.
+3. Confirm Settings → Dashboards → Resources contains `/rss_ticker_static/rss-feed-ticker-card.js?v=1.3.1` with type JavaScript module.
 4. Open that path on your Home Assistant server to check that JavaScript is served rather than a 404.
 5. Report the Home Assistant version and any `custom_components.rss_ticker` log error.
 
 For YAML-managed resources, this package intentionally does not rewrite configuration files. Successful feed entries retain frontend injection as a fallback; if your dashboard requires an explicit resource, add this to its existing resource configuration:
 
 ```yaml
-- url: /rss_ticker_static/rss-feed-ticker-card.js?v=1.1.0
+- url: /rss_ticker_static/rss-feed-ticker-card.js?v=1.3.1
   type: module
 ```
 

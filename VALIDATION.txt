@@ -1,6 +1,47 @@
-RSS Ticker 1.1.0
-Python syntax / JSON parsing / JavaScript Node --check: PASS
-Offline regression tests: 19 PASS
+RSS Ticker 1.3.1
+Python AST, JSON parsing, Node JavaScript syntax: PASS
+19 offline Python tests: PASS
+38 offline JavaScript tests: PASS
+
+PASS legacy single sensor remains supported
+PASS alternate sources
+PASS grouped sources
+PASS labels default on for multiple sources
+PASS labels remain off by default for legacy single source
+PASS explicit label choice is respected
+PASS per-source names and colors retained
+PASS total limit applied after alternation
+PASS per-source limits
+PASS unavailable source does not hide good source
+PASS malformed attributes do not hide good source
+PASS cross-feed link duplicates filtered
+PASS duplicate filtering can be disabled
+PASS duplicate source rows do not repeat feed
+PASS explicit empty source list does not restore legacy sensor
+PASS attribute names may vary by source
+PASS unsafe links become plain text
+PASS empty and uneven feeds alternate correctly
+PASS element, editor and picker registrations remain idempotent
+PASS old single source preserves bullet prefix
+PASS old labels plus bullets preserved
+PASS label prefix replaces bullet
+PASS icon prefix uses default icon
+PASS source icon overrides default
+PASS blank default falls back to rss
+PASS icon and label together
+PASS none means headline only
+PASS invalid prefix preserves old settings
+PASS source icon propagated to rendered items
+PASS icon creates ha-icon node not icon text
+PASS label and headline inserted as text
+PASS linkless icon headline remains a span
+PASS native icon control uses ha-selector icon schema
+PASS initial selector value does not emit a config change
+PASS selection updates and return to original is saved
+PASS clearing an optional source icon saves blank
+PASS events without value are ignored
+PASS unsupported frontend retains editable fallback
+38 frontend tests passed (no browser DOM).
 
 test_blank_titles_and_malformed_records (test_history.HistoryTests.test_blank_titles_and_malformed_records) ... ok
 test_changed_url_does_not_mix_feeds (test_history.HistoryTests.test_changed_url_does_not_mix_feeds) ... ok
@@ -27,4 +68,4 @@ Ran 19 tests in 0.012s
 
 OK
 
-Not performed: running Home Assistant, real feedparser integration, actual storage/restart, browser, HACS or Hassfest validation. History persistence tested with JSON roundtrip and pure functions only; resource tests use a fake collection.
+Not performed: actual Home Assistant native selector loading/search popup, browser/editor layout, integration storage/restart, Marketplace/HACS/Hassfest validation. DOM tests use a small mock.

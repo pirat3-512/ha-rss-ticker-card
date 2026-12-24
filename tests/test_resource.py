@@ -9,7 +9,7 @@ import unittest
 SPEC = importlib.util.spec_from_file_location("rss_resource", Path(__file__).resolve().parents[1] / "custom_components/rss_ticker/resource.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
-URL = "/rss_ticker_static/rss-feed-ticker-card.js?v=1.1.0"
+URL = "/rss_ticker_static/rss-feed-ticker-card.js?v=1.3.1"
 
 class Resources:
     def __init__(self, items=()):
@@ -49,7 +49,7 @@ class RegistrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.items[0], old)
         self.assertEqual(r.created, 1)
     async def test_existing_manual_entry_updated_in_place(self):
-        r = Resources([{"id":"manual", "url":URL.replace("1.1.0", "1.0.1"), "type":"module"}])
+        r = Resources([{"id":"manual", "url":URL.replace("1.3.1", "1.3.0"), "type":"module"}])
         await MODULE.async_register_resource(self.hass(r), URL)
         self.assertEqual(r.created, 0)
         self.assertEqual(r.items[0]["id"], "manual")

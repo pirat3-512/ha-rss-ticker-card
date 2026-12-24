@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.3.1
+
+- Replace default and per-source icon text fields with native Home Assistant searchable icon selectors.
+- Preserve existing icon names and optional per-source inheritance.
+- Load selector components through Home Assistant card helpers with an explanatory text fallback.
+- Propagate hass and handle selection/clear events without redundant config writes.
+- Add six mocked selector regression tests.
+
+
+## 1.3.0
+
+- Add Article prefix options for Bullet, Source label, Home Assistant icon, Icon + source label, and None.
+- Add default and per-source MDI icon name fields to the visual editor.
+- Render actual ha-icon elements inheriting headline color and font-relative sizing.
+- Preserve old bullet/label settings when no explicit prefix mode is selected.
+- Add 13 prefix/icon regression tests including mocked DOM construction.
+
+
+## 1.2.0
+
+- Combine multiple RSS sensors on one ticker.
+- Add source rows in the visual editor with sensor suggestions, optional labels/colors, reordering, and removal.
+- Alternate sources or group headlines by source.
+- Add shared total and per-source headline caps.
+- Optionally hide repeated links across feeds and show source labels.
+- Skip failed sources while continuing to display healthy feeds.
+- Keep legacy single-entity cards and independent per-feed histories compatible.
+- Add 19 offline frontend tests.
+
+
 ## 1.1.0
 
 - Persist a bounded per-feed headline history using Home Assistant storage.

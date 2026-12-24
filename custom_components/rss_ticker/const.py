@@ -1,5 +1,5 @@
 DOMAIN = "rss_ticker"
-VERSION = "1.1.0"
+VERSION = "1.3.1"
 PLATFORMS = ["sensor"]
 DEFAULT_INTERVAL = 15
 DEFAULT_LIMIT = 25
