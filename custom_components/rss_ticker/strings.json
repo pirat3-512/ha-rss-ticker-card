@@ -1,0 +1,41 @@
+{
+  "title": "RSS Ticker",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an RSS feed",
+        "description": "Keep a rolling headline history across feed updates and restarts. It fills over time as new articles appear. Scrolling and appearance are configured in the dashboard card.",
+        "data": {
+          "name": "Feed name",
+          "url": "RSS / Atom feed URL",
+          "update_interval": "Update interval (minutes, 1–1440)",
+          "max_items": "Headlines to remember (1–100)"
+        }
+      }
+    },
+    "error": {
+      "invalid_feed": "Enter a valid RSS/Atom URL returning a feed no larger than 2 MiB. Embedded URL credentials are not supported.",
+      "cannot_connect": "Unable to fetch this feed. Check the URL, internet connection, and whether the site blocks automated requests.",
+      "unknown": "Unexpected error. See the Home Assistant logs."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RSS feed settings",
+        "description": "History fills over time up to your chosen limit. Lowering the limit discards older retained entries after a successful update; changing the feed URL starts fresh history.",
+        "data": {
+          "name": "Feed name",
+          "url": "RSS / Atom feed URL",
+          "update_interval": "Update interval (minutes, 1–1440)",
+          "max_items": "Headlines to remember (1–100)"
+        }
+      }
+    },
+    "error": {
+      "invalid_feed": "Enter a valid RSS/Atom URL returning a feed no larger than 2 MiB. Embedded URL credentials are not supported.",
+      "cannot_connect": "Unable to fetch this feed. Check the URL, internet connection, and whether the site blocks automated requests.",
+      "unknown": "Unexpected error. See the Home Assistant logs."
+    }
+  }
+}

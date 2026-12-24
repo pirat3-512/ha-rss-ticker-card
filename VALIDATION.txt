@@ -1,0 +1,30 @@
+RSS Ticker 1.1.0
+Python syntax / JSON parsing / JavaScript Node --check: PASS
+Offline regression tests: 19 PASS
+
+test_blank_titles_and_malformed_records (test_history.HistoryTests.test_blank_titles_and_malformed_records) ... ok
+test_changed_url_does_not_mix_feeds (test_history.HistoryTests.test_changed_url_does_not_mix_feeds) ... ok
+test_current_title_updates_same_identity (test_history.HistoryTests.test_current_title_updates_same_identity) ... ok
+test_empty_feed_preserves_history (test_history.HistoryTests.test_empty_feed_preserves_history) ... ok
+test_guid_changes_same_link_not_duplicated (test_history.HistoryTests.test_guid_changes_same_link_not_duplicated) ... ok
+test_initial_ten_not_invented_as_twentyfive (test_history.HistoryTests.test_initial_ten_not_invented_as_twentyfive) ... ok
+test_invalid_store_starts_empty (test_history.HistoryTests.test_invalid_store_starts_empty) ... ok
+test_rollover_accumulates_and_limits (test_history.HistoryTests.test_rollover_accumulates_and_limits) ... ok
+test_saved_json_restores_history (test_history.HistoryTests.test_saved_json_restores_history) ... ok
+test_shrink_history (test_history.HistoryTests.test_shrink_history) ... ok
+test_unchanged_response_no_duplicates (test_history.HistoryTests.test_unchanged_response_no_duplicates) ... ok
+test_concurrent_entries_only_create_once (test_resource.RegistrationTests.test_concurrent_entries_only_create_once) ... ok
+test_existing_manual_entry_updated_in_place (test_resource.RegistrationTests.test_existing_manual_entry_updated_in_place) ... ok
+test_external_same_path_not_modified (test_resource.RegistrationTests.test_external_same_path_not_modified) ... ok
+test_fresh_install_preserves_other_resources (test_resource.RegistrationTests.test_fresh_install_preserves_other_resources) ... ok
+test_legacy_manager_shape (test_resource.RegistrationTests.test_legacy_manager_shape) ... ok
+test_missing_manager_uses_fallback (test_resource.RegistrationTests.test_missing_manager_uses_fallback) ... ok
+test_repeated_registration_no_writes (test_resource.RegistrationTests.test_repeated_registration_no_writes) ... ok
+test_yaml_not_written (test_resource.RegistrationTests.test_yaml_not_written) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.012s
+
+OK
+
+Not performed: running Home Assistant, real feedparser integration, actual storage/restart, browser, HACS or Hassfest validation. History persistence tested with JSON roundtrip and pure functions only; resource tests use a fake collection.
