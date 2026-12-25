@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.2
+
+- Decode HTML named, decimal, and hexadecimal entities in feed headlines.
+- Handle commonly double-encoded publisher punctuation.
+- Repair retained headlines while loading/merging history without clearing it.
+- Normalize feed titles while keeping URLs unchanged.
+- Continue rendering headlines as plain text, never publisher HTML.
+- Add six entity-decoding regression tests.
+
+
 ## 1.3.1
 
 - Replace default and per-source icon text fields with native Home Assistant searchable icon selectors.

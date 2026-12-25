@@ -9,7 +9,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 from .const import DEFAULT_INTERVAL, DEFAULT_LIMIT, DOMAIN
-from .history import merge_items, restore_items
+from .history import merge_items, restore_items, decode_text
 
 _LOGGER = logging.getLogger(__name__)
 MAX_BYTES = 2 * 1024 * 1024
@@ -44,7 +44,7 @@ def parse_feed(payload, base_url, limit):
     items = merge_items(items, [], limit)
     return {"items": items, "titles": [x["title"] for x in items],
             "links": [x["link"] for x in items],
-            "feed_title": str(parsed.get("feed", {}).get("title", "RSS feed"))[:255]}
+            "feed_title": decode_text(parsed.get("feed", {}).get("title", "RSS feed"))[:255]}
 
 async def fetch_feed(hass, url, limit):
     if not clean_url(url):

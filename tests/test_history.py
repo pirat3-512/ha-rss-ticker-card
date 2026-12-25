@@ -40,3 +40,21 @@ class HistoryTests(unittest.TestCase):
     def test_invalid_store_starts_empty(self):
         self.assertEqual(MODULE.restore_items(None,"feed-a",25),[])
         self.assertEqual(MODULE.restore_items({"url":"feed-a","items":"bad"},"feed-a",25),[])
+
+class EntityDecodingTests(unittest.TestCase):
+    def test_screenshot_punctuation(self):
+        title = "Trump&#8217;s &#8220;Made in China&#8221; Gaffe Sparks Fears"
+        result = merge([item(1, title=title)], [], 25)
+        self.assertEqual(result[0]["title"], "Trump’s “Made in China” Gaffe Sparks Fears")
+    def test_named_and_hex_entities(self):
+        self.assertEqual(MODULE.decode_text("A &amp; B &quot;quoted&quot; &#x2014; C"), 'A & B "quoted" — C')
+    def test_double_encoded(self):
+        self.assertEqual(MODULE.decode_text("Trump&amp;#8217;s &amp;quot;headline&amp;quot;"), 'Trump’s "headline"')
+    def test_saved_history_repaired_without_clearing(self):
+        payload={"url":"feed-a", "items":[item(1,title="Old&#8217;s title")]}
+        self.assertEqual(MODULE.restore_items(payload,"feed-a",25)[0]["title"], "Old’s title")
+    def test_unicode_and_literal_ampersand_preserved(self):
+        text="Résumé — already “correct” & still readable"
+        self.assertEqual(MODULE.decode_text(text),text)
+    def test_markup_remains_literal_text(self):
+        self.assertEqual(MODULE.decode_text("&lt;img src=x onerror=alert(1)&gt;"),"<img src=x onerror=alert(1)>")

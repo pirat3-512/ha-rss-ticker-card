@@ -1,6 +1,19 @@
-# RSS Ticker — custom Home Assistant integration, v1.3.1
+# RSS Ticker — custom Home Assistant integration, v1.3.2
 
 This package adds UI-based RSS/Atom feed configuration and a bundled dashboard card with a visual editor. No Feedreader integration, template sensor, mod-card, card-mod, or external JavaScript CDN is required for the new setup.
+
+## Headline character decoding fix (v1.3.2)
+
+Headlines fetched by RSS Ticker now decode HTML character references such as `&#8217;`, `&#8220;`, `&amp;`, and `&quot;`. Numeric decimal/hexadecimal and named entities are supported. Two decoding passes per normalization handle common double-encoded publisher text.
+
+Saved history is normalized on load as well, so previously retained headlines are repaired without clearing the cache. Newly fetched records are normalized when merged. Current plain-Unicode punctuation remains unchanged. Feed titles are normalized too. Links/URLs and user-entered source labels are not run through this text decoder.
+
+The card continues to insert titles via `textContent`: decoded angle brackets are still displayed as text, not turned into active HTML. This does not strip publisher markup; it simply ensures character references are displayed correctly.
+
+Restart Home Assistant after upgrading and refresh the browser/app. Corrected titles appear after the integration's initial successful refresh. There is no need to delete feeds, cards, or retained history.
+
+This backend fix applies to RSS Ticker-managed sensors. If the card reads a third-party/legacy sensor instead, that source still controls the title strings it supplies.
+
 
 ## Searchable icon selection (v1.3.1)
 
@@ -96,7 +109,7 @@ max_items: 0
 speed: 100
 ```
 
-Upgrade: replace the integration folder, restart Home Assistant, then fully reload your browser/app before opening the card editor. No integration-entry, sensor-ID, or history migration is needed. The registered resource version is now 1.3.1. Existing open pages do not hot-replace a registered custom element: do a complete page reload.
+Upgrade: replace the integration folder, restart Home Assistant, then fully reload your browser/app before opening the card editor. No integration-entry, sensor-ID, or history migration is needed. The registered resource version is now 1.3.2. Existing open pages do not hot-replace a registered custom element: do a complete page reload.
 
 
 ## Status and testing
@@ -188,20 +201,20 @@ For standard UI/storage-managed dashboard resources, the integration adds the ca
 
 After an upgrade, restart Home Assistant and reload the browser. The already-open browser still needs a refresh to pick up a newly registered resource.
 
-If you manually added the v1.0.0 resource, leave it in place. The update should reuse that entry and change its version to v1.3.1. No need to delete or recreate your feed or cards.
+If you manually added the v1.0.0 resource, leave it in place. The update should reuse that entry and change its version to v1.3.2. No need to delete or recreate your feed or cards.
 
 If the card does not appear:
 
 1. Confirm RSS Ticker was discovered and loaded and check its logs for resource-registration errors.
 2. Refresh the browser, then try a hard refresh.
-3. Confirm Settings → Dashboards → Resources contains `/rss_ticker_static/rss-feed-ticker-card.js?v=1.3.1` with type JavaScript module.
+3. Confirm Settings → Dashboards → Resources contains `/rss_ticker_static/rss-feed-ticker-card.js?v=1.3.2` with type JavaScript module.
 4. Open that path on your Home Assistant server to check that JavaScript is served rather than a 404.
 5. Report the Home Assistant version and any `custom_components.rss_ticker` log error.
 
 For YAML-managed resources, this package intentionally does not rewrite configuration files. Successful feed entries retain frontend injection as a fallback; if your dashboard requires an explicit resource, add this to its existing resource configuration:
 
 ```yaml
-- url: /rss_ticker_static/rss-feed-ticker-card.js?v=1.3.1
+- url: /rss_ticker_static/rss-feed-ticker-card.js?v=1.3.2
   type: module
 ```
 
